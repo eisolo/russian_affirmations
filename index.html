@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Russian Affirmations</title>
+  <style>
+    :root {
+      --bg: #f7f5f2;
+      --text: #1a1a1a;
+      --muted: #5a5a5a;
+      --border: #d8d4ce;
+      --nav-bg: #efece7;
+      --heading: #111;
+      --link: #1a1a1a;
+      --link-hover: #444;
+      --card: #fff;
+      --accent: #2c5f4a;
+    }
+
+    [data-theme="dark"] {
+      --bg: #141414;
+      --text: #e8e6e3;
+      --muted: #a3a09a;
+      --border: #2e2e2e;
+      --nav-bg: #1c1c1c;
+      --heading: #f2f0ed;
+      --link: #e8e6e3;
+      --link-hover: #fff;
+      --card: #1c1c1c;
+      --accent: #7dba9e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    a {
+      color: var(--link);
+    }
+
+    a:hover {
+      color: var(--link-hover);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1rem;
+    }
+
+    .header-row {
+      max-width: 42rem;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .site-title {
+      margin: 0 0 0.5rem;
+      font-size: 1.1rem;
+      font-weight: normal;
+      letter-spacing: 0.02em;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.85rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.85rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      border-bottom: 1px dotted var(--muted);
+    }
+
+    nav a:hover {
+      border-bottom-style: solid;
+    }
+
+    #theme-toggle {
+      flex-shrink: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.8rem;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.35rem 0.6rem;
+      cursor: pointer;
+    }
+
+    #theme-toggle:hover {
+      border-color: var(--muted);
+    }
+
+    main {
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 4rem;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+      scroll-margin-top: 5.5rem;
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-size: 1.35rem;
+      font-weight: normal;
+      color: var(--heading);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.4rem;
+    }
+
+    ol.phrases {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    ol.phrases > li {
+      margin: 0 0 0.65rem;
+      padding: 0.55rem 0.75rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+
+    .num {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-right: 0.4rem;
+    }
+
+    ol.sub {
+      list-style: none;
+      margin: 0.45rem 0 0;
+      padding: 0 0 0 1rem;
+      border-left: 2px solid var(--border);
+    }
+
+    ol.sub > li {
+      margin: 0.35rem 0 0;
+      padding: 0.35rem 0.55rem;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.95em;
+    }
+
+    footer {
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 0 1rem 2rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-row">
+      <div>
+        <p class="site-title">Russian Affirmations</p>
+        <nav>
+          <a href="#success">Успех</a>
+          <a href="#disappointment">Разочарование</a>
+          <a href="#confidence">Уверенность</a>
+          <a href="#relations">Отношения</a>
+          <a href="#wisdom">Мудрость</a>
+          <a href="#surrealism">Сюрреализм</a>
+        </nav>
+      </div>
+      <button type="button" id="theme-toggle" aria-label="Toggle dark mode">Dark</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="success">
+      <h2>1. Успех и достижение целей</h2>
+      <ol class="phrases">
+        <li><span class="num">1.1.</span>Хочешь небо наебать, научи свой хуй летать</li>
+        <li><span class="num">1.2.</span>Чем просить и унижаться, лучше спиздить и съебаться</li>
+        <li><span class="num">1.3.</span>Слово за слово, хуем по столу</li>
+        <li><span class="num">1.4.</span>Крути педали пока пизды не дали</li>
+        <li><span class="num">1.5.</span>Чай дохлёбываем и уёбываем</li>
+        <li><span class="num">1.6.</span>Куда хуй, туда и ноги</li>
+        <li><span class="num">1.7.</span>Еби тупых, косых, горбатых – увидит бог, пошлёт пиздатых</li>
+        <li><span class="num">1.8.</span>Воровать так миллион, ебать так королеву</li>
+        <li>
+          <span class="num">1.9.</span>Хуй в ладошку и в дорожку
+          <ol class="sub">
+            <li><span class="num">1.9.1.</span>Щёчки сдуй и пиздуй</li>
+            <li><span class="num">1.9.2.</span>Ножки в сапожки и нахуй по дорожке</li>
+            <li><span class="num">1.9.3.</span>На раз собрался, на два съебался</li>
+          </ol>
+        </li>
+        <li><span class="num">1.10.</span>Сначала дела ладить, потом хуй гладить</li>
+        <li><span class="num">1.11.</span>Мы работаем везде: на хую и на пизде</li>
+        <li><span class="num">1.12.</span>Огород пахать не хуем мотать</li>
+        <li><span class="num">1.13.</span>Взял хуй в руки, теперь не до скуки</li>
+        <li><span class="num">1.14.</span>Жену отдал дяде, сам пошел к бляди</li>
+        <li><span class="num">1.15.</span>Зубов боятся – в рот не ебатся</li>
+        <li><span class="num">1.16.</span>Еду на блядки наводить порядки</li>
+        <li><span class="num">1.17.</span>Чтобы не было печали нас ебут а мы кончаем</li>
+        <li><span class="num">1.18.</span>За три версты через три пизды</li>
+        <li><span class="num">1.19.</span>Ветер в харю – я хуярю</li>
+        <li>
+          <span class="num">1.20.</span>Двое пашут – семеро хуями машут
+          <ol class="sub">
+            <li><span class="num">1.20.1.</span>Люди пахать а мы хуями махать</li>
+            <li><span class="num">1.20.2.</span>И поём, и пляшем, и хуями машем</li>
+          </ol>
+        </li>
+        <li><span class="num">1.21.</span>Операция Витязь: я домой, а вы ебитесь</li>
+        <li><span class="num">1.22.</span>Я хуй нашёл - вы сосите, я пошёл</li>
+        <li><span class="num">1.23.</span>Жрать до пота, срать до слёз, как работать, так панос</li>
+        <li><span class="num">1.24.</span>Так копал что хуй сломал</li>
+        <li><span class="num">1.25.</span>Кончил смену и хуй в стену</li>
+      </ol>
+    </section>
+
+    <section id="disappointment">
+      <h2>2. Выражение разочарования</h2>
+      <ol class="phrases">
+        <li><span class="num">2.1.</span>Беда за бедой – купил коня и тот с пиздой</li>
+        <li><span class="num">2.2.</span>Весь в поту и хуй во рту</li>
+        <li><span class="num">2.3.</span>Спиздил хуй чтоб в жопе прятать</li>
+        <li><span class="num">2.4.</span>Жизнь как в сказке, без пизды и ласки</li>
+        <li><span class="num">2.5.</span>Суп из семи залуп: пять покрошено, две так положено</li>
+        <li><span class="num">2.6.</span>Ебать друг-дружку а деньги в кружку</li>
+        <li><span class="num">2.7.</span>А в оконцовке – хуй в марганцовке</li>
+        <li><span class="num">2.8.</span>Всё в ажуре, а хуй на абажуре</li>
+        <li><span class="num">2.9.</span>Не хуй в пизде так палка в жопе</li>
+        <li><span class="num">2.10.</span>То не стоило езды через 33 пизды</li>
+        <li><span class="num">2.11.</span>То нога разуется, то пизда раздуется</li>
+        <li><span class="num">2.12.</span>Этот хуй не свежий, дайте нам медвежий</li>
+        <li><span class="num">2.13.</span>Не пел давно и спел говно</li>
+        <li><span class="num">2.14.</span>Хуй стоит, башка качается – ничего не получается</li>
+        <li><span class="num">2.15.</span>То свет потух, то хуй опух</li>
+        <li><span class="num">2.16.</span>Обещали плюс к зарплате а в итоге хуй в бушлате</li>
+        <li><span class="num">2.17.</span>На ступеньках танцевали, а на равнине хуй сломали</li>
+        <li><span class="num">2.18.</span>То конь устал то хуй не встал</li>
+        <li><span class="num">2.19.</span>Всё как всегда: всем хуй, мне два</li>
+        <li><span class="num">2.20.</span>Все люди как люди, один я как хуй на блюде</li>
+        <li><span class="num">2.21.</span>Такие подарки как от хуя огарки</li>
+        <li><span class="num">2.22.</span>К чужому берегу корабли да барки, к нашему - хуи да палки</li>
+        <li><span class="num">2.23.</span>Не всё коту творог, бывает и ебалом об порог</li>
+        <li><span class="num">2.24.</span>Кому лимонов ящик, кому от хуя хрящик</li>
+        <li><span class="num">2.25.</span>Вот те на те: хуй в томате</li>
+        <li><span class="num">2.26.</span>Из за банки компота ебатся до пота</li>
+        <li><span class="num">2.27.</span>Рыбья чешуя, и больше нихуя</li>
+        <li><span class="num">2.28.</span>Опоздавшему поросенку сиська возле письки</li>
+        <li><span class="num">2.29.</span>Чай кипит, заварки нету; хуй стоит, Тамарки нету</li>
+        <li><span class="num">2.30.</span>Мы старались за салями, угостили нас хуями</li>
+        <li><span class="num">2.31.</span>Обидели! Всех ебли – её не видели</li>
+        <li><span class="num">2.32.</span>Ни в пизду, ни в Красную армию</li>
+        <li><span class="num">2.33.</span>День прошел, число сменилось – нихуя не изменилось</li>
+        <li><span class="num">2.34.</span>Сегодня день прошёл впустую – ни сердцу, ни уму, ни хую</li>
+        <li><span class="num">2.35.</span>Либо хуй пополам, либо пизда вдребезги</li>
+      </ol>
+    </section>
+
+    <section id="confidence">
+      <h2>3. Уверенность и самооценка</h2>
+      <ol class="phrases">
+        <li><span class="num">3.1.</span>Наше дело не рожать: сунул, вынул, и бежать</li>
+        <li><span class="num">3.2.</span>Ни капли в рот, ни сантиметра в жопу</li>
+        <li><span class="num">3.3.</span>Нас ебать что небо красить</li>
+        <li><span class="num">3.4.</span>Наши вашем хуем машут</li>
+        <li><span class="num">3.5.</span>Не нравится Вам зять – ебите дочку сами</li>
+        <li><span class="num">3.6.</span>И не такие метели нам в ёбла летели</li>
+        <li><span class="num">3.7.</span>В умелых руках и хуй балалайка</li>
+        <li><span class="num">3.8.</span>Несмотря на весь пиздец, я сегодня молодец!</li>
+        <li><span class="num">3.9.</span>Какая ж я бабуся? Я ещё ебуся!</li>
+        <li><span class="num">3.10.</span>Курим Кент, ебём блондинок, сами ходим без ботинок</li>
+        <li><span class="num">3.11.</span>А сейчас для куражу я вам жопу покажу</li>
+        <li><span class="num">3.12.</span>Дайте в руки мне баян, разорву его к хуям</li>
+        <li><span class="num">3.13.</span>В рот ебал, в гробу ебал</li>
+        <li><span class="num">3.14.</span>Крутим хуем лопасти вися на краю пропасти</li>
+        <li><span class="num">3.15.</span>Нам от лычки до звезды как от хуя до пизды</li>
+        <li><span class="num">3.16.</span>Ещё такого не бывало чтоб овца волка ебала</li>
+        <li><span class="num">3.17.</span>Авто, мото, вело, фото, гребля, ебля и охота</li>
+        <li><span class="num">3.18.</span>Вот и снова день прошёл, ну и на хуй он пошёл. Завтра будет день опять, да и в рот его ебать</li>
+        <li><span class="num">3.19.</span>День прошёл и мы не тужим – нахуй день такой нам нужен</li>
+        <li><span class="num">3.20.</span>Наш режим: хуй надрочим и лежим</li>
+        <li><span class="num">3.21.</span>Не в размере хуя дело, надо им владеть умело</li>
+        <li><span class="num">3.22.</span>Внёс в свой список дел которые на хую вертел</li>
+        <li><span class="num">3.23.</span>Хуй сосать не в рот ебаться – в этом надо разбираться</li>
+        <li><span class="num">3.24.</span>Ебал я этот ваш нии, пойду домой пинать хуи</li>
+        <li><span class="num">3.25.</span>Скажем дружно – нахуй нужно</li>
+        <li><span class="num">3.26.</span>За хорошим ебуном девки ходят табуном</li>
+        <li><span class="num">3.27.</span>Стою на асфальте я в лыжи обутый – то ли лыжи не едут, то ли я ебанутый</li>
+        <li><span class="num">3.28.</span>Ты ещё был размером с горошину, а я уже ебал по хорошему</li>
+        <li><span class="num">3.29.</span>Маленький хуёк в пизде королёк</li>
+      </ol>
+    </section>
+
+    <section id="relations">
+      <h2>4. Межличностные отношения</h2>
+      <ol class="phrases">
+        <li><span class="num">4.1.</span>С ним водится что в крапиву срать садится</li>
+        <li><span class="num">4.2.</span>На словах он царь могучий, а на деле лох ебучий</li>
+        <li><span class="num">4.3.</span>На него надёжа – обосратся лёжа</li>
+        <li><span class="num">4.4.</span>Мне твои советы как мёртвому минеты</li>
+        <li><span class="num">4.5.</span>Хуй тебе на плечи за такие речи</li>
+        <li><span class="num">4.6.</span>Он нам нужен как хуй на ужин</li>
+        <li><span class="num">4.7.</span>Как сахар есть так два куска, как на хуй сесть пизда узка</li>
+        <li><span class="num">4.8.</span>Чё молчишь, в пизде торчишь?</li>
+        <li><span class="num">4.9.</span>Комбинация лица охуела с утреца</li>
+        <li><span class="num">4.10.</span>Расстройство заднего устройства</li>
+        <li><span class="num">4.11.</span>Собирались поебатся, заебались собираться</li>
+        <li>
+          <span class="num">4.12.</span>Смотрите кто там подал голос: золотой пизды хрустальный волос
+          <ol class="sub">
+            <li><span class="num">4.12.1.</span>Голосок как с пизды волосок</li>
+          </ol>
+        </li>
+        <li><span class="num">4.13.</span>Вот это пасть! Хуй страшно класть</li>
+        <li><span class="num">4.14.</span>Хуй те вместо автомата и пизда в карман по блату</li>
+        <li><span class="num">4.15.</span>Как в уши нассать так берёт оборот, как по делу сказать так хуёв полон рот</li>
+        <li><span class="num">4.16.</span>Ростом с ёлку, а хули толку</li>
+        <li><span class="num">4.17.</span>Важный как хуй бумажный</li>
+        <li><span class="num">4.18.</span>По паспорту покойница, а по пизде разбойница</li>
+        <li><span class="num">4.19.</span>Ебли козла, тут ты приползла</li>
+        <li><span class="num">4.20.</span>Пусть рожа овечья лишь бы пизда человечья</li>
+        <li><span class="num">4.21.</span>Хуй в уши вкручивать</li>
+        <li><span class="num">4.22.</span>В чём причина? В пизду попала кирпичина</li>
+        <li><span class="num">4.23.</span>Похожа пизда на ежа да только шерсть не та</li>
+        <li><span class="num">4.24.</span>Я хуею, баба Рая: дом сгорел а ты живая</li>
+        <li><span class="num">4.25.</span>Хуюшки вашей дуюшке</li>
+        <li><span class="num">4.26.</span>Понеслась пизда по кочкам</li>
+        <li><span class="num">4.27.</span>За такие подсказки, в жопу хуй без смазки</li>
+        <li><span class="num">4.28.</span>Таких друзей – за хуй да в музей</li>
+        <li><span class="num">4.29.</span>Пиздобол речист да на руку не чист</li>
+        <li><span class="num">4.30.</span>Зарекалась Маша не ебатся, заебалась Маша зарекаться</li>
+        <li><span class="num">4.31.</span>Размах рублёвый, удар хуёвый</li>
+        <li><span class="num">4.32.</span>Ебашит прошка как по пизде ладошкой</li>
+        <li><span class="num">4.33.</span>Тебе привет от трех лиц – от хуя и двух яиц</li>
+        <li><span class="num">4.34.</span>Хуй как лопата а ума не богато</li>
+        <li><span class="num">4.35.</span>А этот всё выгадывает, то в жопу залезет, то из пизды выглядывает</li>
+      </ol>
+    </section>
+
+    <section id="wisdom">
+      <h2>5. Общие советы и мудрость</h2>
+      <ol class="phrases">
+        <li>
+          <span class="num">5.1.</span>Хуй на хуй менять что из хуя в хуй стрелять
+          <ol class="sub">
+            <li><span class="num">5.1.1.</span>Хуй на хуй менять – только время терять</li>
+          </ol>
+        </li>
+        <li><span class="num">5.2.</span>Что хуем не доебал, яичками не дошлёпаешь</li>
+        <li><span class="num">5.3.</span>Хуй не мыло, останется как было</li>
+        <li>
+          <span class="num">5.4.</span>Грустной пизде горе везде
+          <ol class="sub">
+            <li><span class="num">5.4.1.</span>Грустной жопой радостно не пукнешь</li>
+          </ol>
+        </li>
+        <li><span class="num">5.5.</span>Глухому не расскажешь, долбаёбу не докажешь</li>
+        <li><span class="num">5.6.</span>Долбоёбу доверять что в розетку хуй совать</li>
+        <li><span class="num">5.7.</span>Сколько волка не корми а у ишака всё равно хуй толще</li>
+        <li><span class="num">5.8.</span>Как не тыкай, не ворочий, хуй пизды, всегда короче</li>
+        <li><span class="num">5.9.</span>Не умеешь не берись, не кончаешь не ебись</li>
+        <li><span class="num">5.10.</span>Лучше пёрнуть как медведь чем всю жизнь как гусь шипеть</li>
+        <li><span class="num">5.11.</span>Не груби царю, боярин – лопатой будешь отхуярин</li>
+        <li><span class="num">5.12.</span>Не пиздело бы хлебало, не набили бы ебало</li>
+        <li><span class="num">5.13.</span>Дело было не в бабине: долбоёб сидел в кабине</li>
+        <li><span class="num">5.14.</span>Хуй на рыло чтоб сердце не ныло</li>
+        <li><span class="num">5.15.</span>Чтобы девушки потели нужен хуй а не гантели</li>
+        <li>
+          <span class="num">5.16.</span>Хочешь сей, а хочешь куй, все равно получишь хуй
+          <ol class="sub">
+            <li><span class="num">5.16.1.</span>Хоть психуй, хоть не психуй, всё равно получишь хуй</li>
+          </ol>
+        </li>
+        <li><span class="num">5.17.</span>Дураков ебать – только хуй ломать</li>
+        <li><span class="num">5.18.</span>Если каждому давать то развалится кровать</li>
+        <li><span class="num">5.19.</span>Каждый дрочит как он хочет</li>
+        <li><span class="num">5.20.</span>Не ахай, не охуй – всем похуй</li>
+        <li><span class="num">5.21.</span>Не лежат на месте хуёвые везти</li>
+        <li><span class="num">5.22.</span>Хуй и пизда из одного гнезда</li>
+        <li><span class="num">5.23.</span>Хороша ложка к супу, а к пизде залупа</li>
+        <li><span class="num">5.24.</span>Что сердцу натужно то и на хуй не нужно</li>
+        <li><span class="num">5.25.</span>Бабка любит чай горячий, внучка любит хуй стоячий</li>
+        <li><span class="num">5.26.</span>Оглянись вокруг себя – ни ебёт ли кто тебя</li>
+        <li><span class="num">5.27.</span>Совет как хуй: пока не просят, не суй</li>
+        <li><span class="num">5.28.</span>Не ебут – не дёргай ножками</li>
+        <li><span class="num">5.29.</span>В чужих руках хуй всегда толще</li>
+        <li><span class="num">5.30.</span>Лучше хуй в руке чем пизда вдалеке</li>
+        <li><span class="num">5.31.</span>Любишь ебатся, люби не высыпаться</li>
+        <li><span class="num">5.32.</span>Кто тревожится тот на хую корежется</li>
+        <li><span class="num">5.33.</span>Хули толка ебать волка – ты с него слез а он тебя съест</li>
+        <li><span class="num">5.34.</span>Чтобы не было пиздежу, делай всё по чертежу</li>
+      </ol>
+    </section>
+
+    <section id="surrealism">
+      <h2>6. Сюрреализм повседневной жизни</h2>
+      <ol class="phrases">
+        <li><span class="num">6.1.</span>Солнце скрылось в облаках, появился хуй в очках</li>
+        <li><span class="num">6.2.</span>Кто на вид дурнее, у того хуй длиннее</li>
+        <li><span class="num">6.3.</span>Как оплачено, так и нахуячено</li>
+        <li><span class="num">6.4.</span>Смех смехом а пизда к верху мехом</li>
+        <li>
+          <span class="num">6.5.</span>Ебутся блохи в суматохи
+          <ol class="sub">
+            <li><span class="num">6.5.1.</span>Ебала рыба море</li>
+          </ol>
+        </li>
+        <li><span class="num">6.6.</span>Извержение вулкана на залупе таракана</li>
+        <li><span class="num">6.7.</span>Есть французская диета: хуй, вино, и сигарета</li>
+        <li><span class="num">6.8.</span>От грязи и пыли поцелуй пизду кобыле</li>
+        <li><span class="num">6.9.</span>Что не пляска то по мудям тряска</li>
+        <li><span class="num">6.10.</span>Ебутся гуси в кукурузе, а кони с пони на балконе</li>
+        <li><span class="num">6.11.</span>В жарких спорах о культуре оторвали хуй скульптуре</li>
+        <li><span class="num">6.12.</span>Ебала жаба гадюку: гадюка плакала а жаба квакала</li>
+        <li><span class="num">6.13.</span>Нахуя козе гармонь если рядом филармонь</li>
+        <li><span class="num">6.14.</span>За неимением кухарки ебут и повара</li>
+        <li><span class="num">6.15.</span>Если не было бы разницы, хуй бы рос на заднице</li>
+        <li><span class="num">6.16.</span>Нихуя себе дела: кошка мышку родила</li>
+        <li><span class="num">6.17.</span>Полетели из пизды тефтели, а за ними из очка два груздя и три сморчка</li>
+        <li><span class="num">6.18.</span>Солнце встало выше ели – время спать, а мы не ели</li>
+        <li><span class="num">6.19.</span>Как-то раз я невзначай сунул хуй в Английский чай - сразу в миг всё стало клёвым: хуй Английским, чай хуёвым</li>
+        <li><span class="num">6.20.</span>В жизни всё бывает - и рак свистит, и хуй летает</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    Source: Russian Affirmations 20260718
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      var key = 'theme';
+
+      function apply(theme) {
+        if (theme === 'dark') {
+          root.setAttribute('data-theme', 'dark');
+          btn.textContent = 'Light';
+        } else {
+          root.removeAttribute('data-theme');
+          btn.textContent = 'Dark';
+        }
+      }
+
+      var saved = localStorage.getItem(key);
+      if (saved === 'dark' || saved === 'light') {
+        apply(saved);
+      } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        apply('dark');
+      } else {
+        apply('light');
+      }
+
+      btn.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        localStorage.setItem(key, next);
+        apply(next);
+      });
+    })();
+  </script>
+</body>
+</html>
