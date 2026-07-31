@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Russian Affirmations</title>
+  <style>
+    :root {
+      --bg: #f7f5f2;
+      --text: #1a1a1a;
+      --muted: #5a5a5a;
+      --border: #d8d4ce;
+      --nav-bg: #e4e0d9;
+      --sticky-nav-bg: #ddd8cf;
+      --sticky-nav-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+      --heading: #111;
+      --link: #1a1a1a;
+      --link-hover: #444;
+      --card: #fff;
+      --accent: #2c5f4a;
+    }
+
+    [data-theme="dark"] {
+      --bg: #141414;
+      --text: #e8e6e3;
+      --muted: #a3a09a;
+      --border: #2e2e2e;
+      --nav-bg: #1a1a1a;
+      --sticky-nav-bg: #242424;
+      --sticky-nav-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+      --heading: #f2f0ed;
+      --link: #e8e6e3;
+      --link-hover: #fff;
+      --card: #1c1c1c;
+      --accent: #7dba9e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.33;
+      letter-spacing: 0.025rem;
+      /* Do not set overflow-x:hidden here — any overflow other than
+         visible on an ancestor breaks position:sticky. */
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    a {
+      color: var(--link);
+    }
+
+    a:hover {
+      color: var(--link-hover);
+    }
+
+    /*
+      Full-bleed header bars; content column aligned to main (42rem)
+      via side padding — no nested .header-inner wrappers.
+    */
+    .site-header,
+    .header-nav {
+      padding-left: max(0.5rem, calc(50% - 21rem));
+      padding-right: max(0.5rem, calc(50% - 21rem));
+      min-width: 0;
+    }
+
+    /* Intro scrolls away; not a sticky container */
+    .site-header {
+      flex: 0 0 auto;
+      background: var(--nav-bg);
+      padding-top: 0.75rem;
+      padding-bottom: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .header-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    h1.site-title {
+      margin: 0;
+      font-size: 1.75rem;
+      font-weight: normal;
+      line-height: 1.2;
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    /*
+      Sticky nav is a direct body flex child (sibling of main), not nested
+      inside the short header. Sticky only works within its containing block:
+      if the parent is only as tall as the sticky bar, it can never "stick"
+      while the page scrolls.
+    */
+    .header-nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      flex: 0 0 auto;
+      background: var(--sticky-nav-bg);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--sticky-nav-shadow);
+      padding-top: 0.5rem;
+      padding-bottom: 0.5rem;
+    }
+
+    #category-nav {
+      font: inherit;
+      font-size: 0.85rem;
+      letter-spacing: inherit;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.35rem 0.5rem;
+      cursor: pointer;
+      min-width: 0;
+      width: 100%;
+      max-width: 100%;
+      display: block;
+      box-sizing: border-box;
+    }
+
+    #theme-toggle {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      padding: 0;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    #theme-toggle:hover {
+      border-color: var(--muted);
+    }
+
+    #theme-toggle svg {
+      width: 1.1rem;
+      height: 1.1rem;
+      display: block;
+    }
+
+    #theme-toggle .icon-path {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    #theme-toggle .icon-fill {
+      fill: currentColor;
+      stroke: none;
+    }
+
+    .instructions {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    main {
+      flex: 1 1 auto;
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 0.5rem;
+      box-sizing: border-box;
+      min-width: 0;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+      scroll-margin-top: 3.5rem;
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-size: 1.35rem;
+      font-weight: normal;
+      line-height: 1.25;
+      color: var(--heading);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.4rem;
+    }
+
+    h3 {
+      margin: 0 0 0.75rem;
+      font-size: 1.15rem;
+      font-weight: normal;
+      line-height: 1.3;
+      color: var(--heading);
+    }
+
+    ol.phrases {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    ol.phrases > li,
+    ol.sub > li {
+      cursor: pointer;
+    }
+
+    ol.phrases > li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0.5rem 0;
+      padding: 0.55rem 0.75rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    ol.phrases > li:hover {
+      border-color: var(--muted);
+    }
+
+    ol.phrases > li > .num {
+      flex-shrink: 0;
+    }
+
+    ol.phrases > li > .phrase-text {
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    ol.phrases > li > .phrase-actions {
+      flex-shrink: 0;
+    }
+
+    ol.phrases > li > ol.sub {
+      flex: 1 1 100%;
+      width: 100%;
+    }
+
+    .phrase-text {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 480px) {
+      .site-header {
+        padding-top: 0.65rem;
+        padding-bottom: 0.5rem;
+      }
+
+      .header-nav {
+        padding-top: 0.45rem;
+        padding-bottom: 0.45rem;
+      }
+
+      h1.site-title {
+        font-size: 1.35rem;
+      }
+
+      .phrase-actions {
+        margin-right: 0;
+      }
+    }
+
+    .phrase-actions {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.1rem;
+      margin: -0.15rem -0.25rem -0.15rem 0;
+    }
+
+    .fav-btn,
+    .copy-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.75rem;
+      height: 1.75rem;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      border-radius: 4px;
+      line-height: 1;
+    }
+
+    .fav-btn:hover {
+      color: #e03131;
+    }
+
+    .copy-btn:hover {
+      color: var(--text);
+    }
+
+    .copy-btn.is-copied {
+      color: var(--accent);
+    }
+
+    .fav-btn svg,
+    .copy-btn svg {
+      width: 1.15rem;
+      height: 1.15rem;
+      display: block;
+    }
+
+    .fav-btn .heart-path,
+    .copy-btn .icon-path {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+
+    .fav-btn.is-fav {
+      color: #e03131;
+    }
+
+    .fav-btn.is-fav .heart-path {
+      fill: #e03131;
+      stroke: #e03131;
+    }
+
+    .num {
+      font-size: 0.75rem;
+      color: var(--muted);
+      white-space: nowrap;
+      margin-right: 0.25rem;
+    }
+
+    ol.sub {
+      list-style: none;
+      margin: 0.45rem 0 0;
+      padding: 0 0 0 1rem;
+      border-left: 2px solid var(--border);
+    }
+
+    ol.sub > li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0.35rem 0 0;
+      padding: 0.35rem 0.55rem;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.95em;
+      border-radius: 3px;
+    }
+
+    ol.sub > li > .num {
+      flex-shrink: 0;
+    }
+
+    ol.sub > li > .phrase-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    ol.sub > li > .phrase-actions {
+      flex-shrink: 0;
+    }
+
+    ol.sub > li:hover {
+      color: var(--text);
+      background: var(--bg);
+    }
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-title-row">
+      <h1 class="site-title">Russian Affirmations</h1>
+      <button type="button" id="theme-toggle" aria-label="Switch to dark mode" title="Dark mode"></button>
+    </div>
+    <p class="instructions">Click a phrase to see where it's been used</p>
+  </header>
+
+  <nav class="header-nav" aria-label="Categories">
+    <label for="category-nav" class="visually-hidden">Jump to category</label>
+    <select id="category-nav" aria-label="Jump to category">
+      <option value="">Jump to category…</option>
+      <option value="success">1. Успех и достижение целей</option>
+      <option value="disappointment">2. Выражение разочарования</option>
+      <option value="confidence">3. Уверенность и самооценка</option>
+      <option value="relations">4. Межличностные отношения</option>
+      <option value="wisdom">5. Общие советы и мудрость</option>
+      <option value="surrealism">6. Сюрреализм повседневной жизни</option>
+    </select>
+  </nav>
+
+  <main>
+    <section id="success">
+      <h2>1. Успех и достижение целей</h2>
+      <ol class="phrases">
+        <li><div class="num">1.1</div>Хочешь небо наебать, научи свой хуй летать</li>
+        <li><div class="num">1.2</div>Чем просить и унижаться, лучше спиздить и съебаться</li>
+        <li><div class="num">1.3</div>Слово за слово, хуем по столу</li>
+        <li><div class="num">1.4</div>Крути педали пока пизды не дали</li>
+        <li><div class="num">1.5</div>Чай дохлёбываем и уёбываем</li>
+        <li><div class="num">1.6</div>Куда хуй, туда и ноги</li>
+        <li><div class="num">1.7</div>Еби тупых, косых, горбатых – увидит бог, пошлёт пиздатых</li>
+        <li><div class="num">1.8</div>Воровать так миллион, ебать так королеву</li>
+        <li>
+          <div class="num">1.9</div>Хуй в ладошку и в дорожку
+          <ol class="sub">
+            <li><div class="num">1.9.1</div>Щёчки сдуй и пиздуй</li>
+            <li><div class="num">1.9.2</div>Ножки в сапожки и нахуй по дорожке</li>
+            <li><div class="num">1.9.3</div>На раз собрался, на два съебался</li>
+          </ol>
+        </li>
+        <li><div class="num">1.10</div>Сначала дела ладить, потом хуй гладить</li>
+        <li><div class="num">1.11</div>Мы работаем везде: на хую и на пизде</li>
+        <li><div class="num">1.12</div>Огород пахать не хуем мотать</li>
+        <li><div class="num">1.13</div>Взял хуй в руки, теперь не до скуки</li>
+        <li><div class="num">1.14</div>Жену отдал дяде, сам пошел к бляди</li>
+        <li><div class="num">1.15</div>Зубов боятся – в рот не ебатся</li>
+        <li><div class="num">1.16</div>Еду на блядки наводить порядки</li>
+        <li><div class="num">1.17</div>Чтобы не было печали нас ебут а мы кончаем</li>
+        <li><div class="num">1.18</div>За три версты через три пизды</li>
+        <li><div class="num">1.19</div>Ветер в харю – я хуярю</li>
+        <li>
+          <div class="num">1.20</div>Двое пашут – семеро хуями машут
+          <ol class="sub">
+            <li><div class="num">1.20.1</div>Люди пахать а мы хуями махать</li>
+            <li><div class="num">1.20.2</div>И поём, и пляшем, и хуями машем</li>
+          </ol>
+        </li>
+        <li><div class="num">1.21</div>Операция Витязь: я домой, а вы ебитесь</li>
+        <li><div class="num">1.22</div>Я хуй нашёл - вы сосите, я пошёл</li>
+        <li><div class="num">1.23</div>Жрать до пота, срать до слёз, как работать, так панос</li>
+        <li><div class="num">1.24</div>Так копал что хуй сломал</li>
+        <li><div class="num">1.25</div>Кончил смену и хуй в стену</li>
+      </ol>
+    </section>
+
+    <section id="disappointment">
+      <h2>2. Выражение разочарования</h2>
+      <ol class="phrases">
+        <li><div class="num">2.1</div>Беда за бедой – купил коня и тот с пиздой</li>
+        <li><div class="num">2.2</div>Весь в поту и хуй во рту</li>
+        <li><div class="num">2.3</div>Спиздил хуй чтоб в жопе прятать</li>
+        <li><div class="num">2.4</div>Жизнь как в сказке, без пизды и ласки</li>
+        <li><div class="num">2.5</div>Суп из семи залуп: пять покрошено, две так положено</li>
+        <li><div class="num">2.6</div>Ебать друг-дружку а деньги в кружку</li>
+        <li><div class="num">2.7</div>А в оконцовке – хуй в марганцовке</li>
+        <li><div class="num">2.8</div>Всё в ажуре, а хуй на абажуре</li>
+        <li><div class="num">2.9</div>Не хуй в пизде так палка в жопе</li>
+        <li><div class="num">2.10</div>То не стоило езды через 33 пизды</li>
+        <li><div class="num">2.11</div>То нога разуется, то пизда раздуется</li>
+        <li><div class="num">2.12</div>Этот хуй не свежий, дайте нам медвежий</li>
+        <li><div class="num">2.13</div>Не пел давно и спел говно</li>
+        <li><div class="num">2.14</div>Хуй стоит, башка качается – ничего не получается</li>
+        <li><div class="num">2.15</div>То свет потух, то хуй опух</li>
+        <li><div class="num">2.16</div>Обещали плюс к зарплате а в итоге хуй в бушлате</li>
+        <li><div class="num">2.17</div>На ступеньках танцевали, а на равнине хуй сломали</li>
+        <li><div class="num">2.18</div>То конь устал то хуй не встал</li>
+        <li><div class="num">2.19</div>Всё как всегда: всем хуй, мне два</li>
+        <li><div class="num">2.20</div>Все люди как люди, один я как хуй на блюде</li>
+        <li><div class="num">2.21</div>Такие подарки как от хуя огарки</li>
+        <li><div class="num">2.22</div>К чужому берегу корабли да барки, к нашему - хуи да палки</li>
+        <li><div class="num">2.23</div>Не всё коту творог, бывает и ебалом об порог</li>
+        <li><div class="num">2.24</div>Кому лимонов ящик, кому от хуя хрящик</li>
+        <li><div class="num">2.25</div>Вот те на те: хуй в томате</li>
+        <li><div class="num">2.26</div>Из за банки компота ебатся до пота</li>
+        <li><div class="num">2.27</div>Рыбья чешуя, и больше нихуя</li>
+        <li><div class="num">2.28</div>Опоздавшему поросенку сиська возле письки</li>
+        <li><div class="num">2.29</div>Чай кипит, заварки нету; хуй стоит, Тамарки нету</li>
+        <li><div class="num">2.30</div>Мы старались за салями, угостили нас хуями</li>
+        <li><div class="num">2.31</div>Обидели! Всех ебли – её не видели</li>
+        <li><div class="num">2.32</div>Ни в пизду, ни в Красную армию</li>
+        <li><div class="num">2.33</div>День прошел, число сменилось – нихуя не изменилось</li>
+        <li><div class="num">2.34</div>Сегодня день прошёл впустую – ни сердцу, ни уму, ни хую</li>
+        <li><div class="num">2.35</div>Либо хуй пополам, либо пизда вдребезги</li>
+      </ol>
+    </section>
+
+    <section id="confidence">
+      <h2>3. Уверенность и самооценка</h2>
+      <ol class="phrases">
+        <li><div class="num">3.1</div>Наше дело не рожать: сунул, вынул, и бежать</li>
+        <li><div class="num">3.2</div>Ни капли в рот, ни сантиметра в жопу</li>
+        <li><div class="num">3.3</div>Нас ебать что небо красить</li>
+        <li><div class="num">3.4</div>Наши вашем хуем машут</li>
+        <li><div class="num">3.5</div>Не нравится Вам зять – ебите дочку сами</li>
+        <li><div class="num">3.6</div>И не такие метели нам в ёбла летели</li>
+        <li><div class="num">3.7</div>В умелых руках и хуй балалайка</li>
+        <li><div class="num">3.8</div>Несмотря на весь пиздец, я сегодня молодец!</li>
+        <li><div class="num">3.9</div>Какая ж я бабуся? Я ещё ебуся!</li>
+        <li><div class="num">3.10</div>Курим Кент, ебём блондинок, сами ходим без ботинок</li>
+        <li><div class="num">3.11</div>А сейчас для куражу я вам жопу покажу</li>
+        <li><div class="num">3.12</div>Дайте в руки мне баян, разорву его к хуям</li>
+        <li><div class="num">3.13</div>В рот ебал, в гробу ебал</li>
+        <li><div class="num">3.14</div>Крутим хуем лопасти вися на краю пропасти</li>
+        <li><div class="num">3.15</div>Нам от лычки до звезды как от хуя до пизды</li>
+        <li><div class="num">3.16</div>Ещё такого не бывало чтоб овца волка ебала</li>
+        <li><div class="num">3.17</div>Авто, мото, вело, фото, гребля, ебля и охота</li>
+        <li><div class="num">3.18</div>Вот и снова день прошёл, ну и на хуй он пошёл. Завтра будет день опять, да и в рот его ебать</li>
+        <li><div class="num">3.19</div>День прошёл и мы не тужим – нахуй день такой нам нужен</li>
+        <li><div class="num">3.20</div>Наш режим: хуй надрочим и лежим</li>
+        <li><div class="num">3.21</div>Не в размере хуя дело, надо им владеть умело</li>
+        <li><div class="num">3.22</div>Внёс в свой список дел которые на хую вертел</li>
+        <li><div class="num">3.23</div>Хуй сосать не в рот ебаться – в этом надо разбираться</li>
+        <li><div class="num">3.24</div>Ебал я этот ваш нии, пойду домой пинать хуи</li>
+        <li><div class="num">3.25</div>Скажем дружно – нахуй нужно</li>
+        <li><div class="num">3.26</div>За хорошим ебуном девки ходят табуном</li>
+        <li><div class="num">3.27</div>Стою на асфальте я в лыжи обутый – то ли лыжи не едут, то ли я ебанутый</li>
+        <li><div class="num">3.28</div>Ты ещё был размером с горошину, а я уже ебал по хорошему</li>
+        <li><div class="num">3.29</div>Маленький хуёк в пизде королёк</li>
+      </ol>
+    </section>
+
+    <section id="relations">
+      <h2>4. Межличностные отношения</h2>
+      <ol class="phrases">
+        <li><div class="num">4.1</div>С ним водится что в крапиву срать садится</li>
+        <li><div class="num">4.2</div>На словах он царь могучий, а на деле лох ебучий</li>
+        <li><div class="num">4.3</div>На него надёжа – обосратся лёжа</li>
+        <li><div class="num">4.4</div>Мне твои советы как мёртвому минеты</li>
+        <li><div class="num">4.5</div>Хуй тебе на плечи за такие речи</li>
+        <li><div class="num">4.6</div>Он нам нужен как хуй на ужин</li>
+        <li><div class="num">4.7</div>Как сахар есть так два куска, как на хуй сесть пизда узка</li>
+        <li><div class="num">4.8</div>Чё молчишь, в пизде торчишь?</li>
+        <li><div class="num">4.9</div>Комбинация лица охуела с утреца</li>
+        <li><div class="num">4.10</div>Расстройство заднего устройства</li>
+        <li><div class="num">4.11</div>Собирались поебатся, заебались собираться</li>
+        <li>
+          <div class="num">4.12</div>Смотрите кто там подал голос: золотой пизды хрустальный волос
+          <ol class="sub">
+            <li><div class="num">4.12.1</div>Голосок как с пизды волосок</li>
+          </ol>
+        </li>
+        <li><div class="num">4.13</div>Вот это пасть! Хуй страшно класть</li>
+        <li><div class="num">4.14</div>Хуй те вместо автомата и пизда в карман по блату</li>
+        <li><div class="num">4.15</div>Как в уши нассать так берёт оборот, как по делу сказать так хуёв полон рот</li>
+        <li><div class="num">4.16</div>Ростом с ёлку, а хули толку</li>
+        <li><div class="num">4.17</div>Важный как хуй бумажный</li>
+        <li><div class="num">4.18</div>По паспорту покойница, а по пизде разбойница</li>
+        <li><div class="num">4.19</div>Ебли козла, тут ты приползла</li>
+        <li><div class="num">4.20</div>Пусть рожа овечья лишь бы пизда человечья</li>
+        <li><div class="num">4.21</div>Хуй в уши вкручивать</li>
+        <li><div class="num">4.22</div>В чём причина? В пизду попала кирпичина</li>
+        <li><div class="num">4.23</div>Похожа пизда на ежа да только шерсть не та</li>
+        <li><div class="num">4.24</div>Я хуею, баба Рая: дом сгорел а ты живая</li>
+        <li><div class="num">4.25</div>Хуюшки вашей дуюшке</li>
+        <li><div class="num">4.26</div>Понеслась пизда по кочкам</li>
+        <li><div class="num">4.27</div>За такие подсказки, в жопу хуй без смазки</li>
+        <li><div class="num">4.28</div>Таких друзей – за хуй да в музей</li>
+        <li><div class="num">4.29</div>Пиздобол речист да на руку не чист</li>
+        <li><div class="num">4.30</div>Зарекалась Маша не ебатся, заебалась Маша зарекаться</li>
+        <li><div class="num">4.31</div>Размах рублёвый, удар хуёвый</li>
+        <li><div class="num">4.32</div>Ебашит прошка как по пизде ладошкой</li>
+        <li><div class="num">4.33</div>Тебе привет от трех лиц – от хуя и двух яиц</li>
+        <li><div class="num">4.34</div>Хуй как лопата а ума не богато</li>
+        <li><div class="num">4.35</div>А этот всё выгадывает, то в жопу залезет, то из пизды выглядывает</li>
+      </ol>
+    </section>
+
+    <section id="wisdom">
+      <h2>5. Общие советы и мудрость</h2>
+      <ol class="phrases">
+        <li>
+          <div class="num">5.1</div>Хуй на хуй менять что из хуя в хуй стрелять
+          <ol class="sub">
+            <li><div class="num">5.1.1</div>Хуй на хуй менять – только время терять</li>
+          </ol>
+        </li>
+        <li><div class="num">5.2</div>Что хуем не доебал, яичками не дошлёпаешь</li>
+        <li><div class="num">5.3</div>Хуй не мыло, останется как было</li>
+        <li>
+          <div class="num">5.4</div>Грустной пизде горе везде
+          <ol class="sub">
+            <li><div class="num">5.4.1</div>Грустной жопой радостно не пукнешь</li>
+          </ol>
+        </li>
+        <li><div class="num">5.5</div>Глухому не расскажешь, долбаёбу не докажешь</li>
+        <li><div class="num">5.6</div>Долбоёбу доверять что в розетку хуй совать</li>
+        <li><div class="num">5.7</div>Сколько волка не корми а у ишака всё равно хуй толще</li>
+        <li><div class="num">5.8</div>Как не тыкай, не ворочий, хуй пизды, всегда короче</li>
+        <li><div class="num">5.9</div>Не умеешь не берись, не кончаешь не ебись</li>
+        <li><div class="num">5.10</div>Лучше пёрнуть как медведь чем всю жизнь как гусь шипеть</li>
+        <li><div class="num">5.11</div>Не груби царю, боярин – лопатой будешь отхуярин</li>
+        <li><div class="num">5.12</div>Не пиздело бы хлебало, не набили бы ебало</li>
+        <li><div class="num">5.13</div>Дело было не в бабине: долбоёб сидел в кабине</li>
+        <li><div class="num">5.14</div>Хуй на рыло чтоб сердце не ныло</li>
+        <li><div class="num">5.15</div>Чтобы девушки потели нужен хуй а не гантели</li>
+        <li>
+          <div class="num">5.16</div>Хочешь сей, а хочешь куй, все равно получишь хуй
+          <ol class="sub">
+            <li><div class="num">5.16.1</div>Хоть психуй, хоть не психуй, всё равно получишь хуй</li>
+          </ol>
+        </li>
+        <li><div class="num">5.17</div>Дураков ебать – только хуй ломать</li>
+        <li><div class="num">5.18</div>Если каждому давать то развалится кровать</li>
+        <li><div class="num">5.19</div>Каждый дрочит как он хочет</li>
+        <li><div class="num">5.20</div>Не ахай, не охуй – всем похуй</li>
+        <li><div class="num">5.21</div>Не лежат на месте хуёвые везти</li>
+        <li><div class="num">5.22</div>Хуй и пизда из одного гнезда</li>
+        <li><div class="num">5.23</div>Хороша ложка к супу, а к пизде залупа</li>
+        <li><div class="num">5.24</div>Что сердцу натужно то и на хуй не нужно</li>
+        <li><div class="num">5.25</div>Бабка любит чай горячий, внучка любит хуй стоячий</li>
+        <li><div class="num">5.26</div>Оглянись вокруг себя – ни ебёт ли кто тебя</li>
+        <li><div class="num">5.27</div>Совет как хуй: пока не просят, не суй</li>
+        <li><div class="num">5.28</div>Не ебут – не дёргай ножками</li>
+        <li><div class="num">5.29</div>В чужих руках хуй всегда толще</li>
+        <li><div class="num">5.30</div>Лучше хуй в руке чем пизда вдалеке</li>
+        <li><div class="num">5.31</div>Любишь ебатся, люби не высыпаться</li>
+        <li><div class="num">5.32</div>Кто тревожится тот на хую корежется</li>
+        <li><div class="num">5.33</div>Хули толка ебать волка – ты с него слез а он тебя съест</li>
+        <li><div class="num">5.34</div>Чтобы не было пиздежу, делай всё по чертежу</li>
+      </ol>
+    </section>
+
+    <section id="surrealism">
+      <h2>6. Сюрреализм повседневной жизни</h2>
+      <ol class="phrases">
+        <li><div class="num">6.1</div>Солнце скрылось в облаках, появился хуй в очках</li>
+        <li><div class="num">6.2</div>Кто на вид дурнее, у того хуй длиннее</li>
+        <li><div class="num">6.3</div>Как оплачено, так и нахуячено</li>
+        <li><div class="num">6.4</div>Смех смехом а пизда к верху мехом</li>
+        <li>
+          <div class="num">6.5</div>Ебутся блохи в суматохи
+          <ol class="sub">
+            <li><div class="num">6.5.1</div>Ебала рыба море</li>
+          </ol>
+        </li>
+        <li><div class="num">6.6</div>Извержение вулкана на залупе таракана</li>
+        <li><div class="num">6.7</div>Есть французская диета: хуй, вино, и сигарета</li>
+        <li><div class="num">6.8</div>От грязи и пыли поцелуй пизду кобыле</li>
+        <li><div class="num">6.9</div>Что не пляска то по мудям тряска</li>
+        <li><div class="num">6.10</div>Ебутся гуси в кукурузе, а кони с пони на балконе</li>
+        <li><div class="num">6.11</div>В жарких спорах о культуре оторвали хуй скульптуре</li>
+        <li><div class="num">6.12</div>Ебала жаба гадюку: гадюка плакала а жаба квакала</li>
+        <li><div class="num">6.13</div>Нахуя козе гармонь если рядом филармонь</li>
+        <li><div class="num">6.14</div>За неимением кухарки ебут и повара</li>
+        <li><div class="num">6.15</div>Если не было бы разницы, хуй бы рос на заднице</li>
+        <li><div class="num">6.16</div>Нихуя себе дела: кошка мышку родила</li>
+        <li><div class="num">6.17</div>Полетели из пизды тефтели, а за ними из очка два груздя и три сморчка</li>
+        <li><div class="num">6.18</div>Солнце встало выше ели – время спать, а мы не ели</li>
+        <li><div class="num">6.19</div>Как-то раз я невзначай сунул хуй в Английский чай - сразу в миг всё стало клёвым: хуй Английским, чай хуёвым</li>
+        <li><div class="num">6.20</div>В жизни всё бывает - и рак свистит, и хуй летает</li>
+      </ol>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      var key = 'theme';
+
+      var moonSvg =
+        '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+        '<path class="icon-path" d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5z"/>' +
+        '</svg>';
+      var sunSvg =
+        '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+        '<circle class="icon-path" cx="12" cy="12" r="4"/>' +
+        '<path class="icon-path" d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>' +
+        '</svg>';
+
+      function apply(theme) {
+        if (theme === 'dark') {
+          root.setAttribute('data-theme', 'dark');
+          btn.innerHTML = sunSvg;
+          btn.setAttribute('aria-label', 'Switch to light mode');
+          btn.title = 'Light mode';
+        } else {
+          root.removeAttribute('data-theme');
+          btn.innerHTML = moonSvg;
+          btn.setAttribute('aria-label', 'Switch to dark mode');
+          btn.title = 'Dark mode';
+        }
+      }
+
+      var saved = localStorage.getItem(key);
+      if (saved === 'dark' || saved === 'light') {
+        apply(saved);
+      } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        apply('dark');
+      } else {
+        apply('light');
+      }
+
+      btn.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        localStorage.setItem(key, next);
+        apply(next);
+      });
+
+      var categoryNav = document.getElementById('category-nav');
+      categoryNav.addEventListener('change', function () {
+        var id = categoryNav.value;
+        if (!id) return;
+        var target = document.getElementById(id);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+          history.replaceState(null, '', '#' + id);
+        }
+        categoryNav.value = '';
+      });
+
+      // Favorites (outline heart → filled red), persisted in localStorage
+      var favKey = 'favorites';
+      var favorites = {};
+      try {
+        favorites = JSON.parse(localStorage.getItem(favKey) || '{}') || {};
+      } catch (err) {
+        favorites = {};
+      }
+
+      function saveFavorites() {
+        localStorage.setItem(favKey, JSON.stringify(favorites));
+      }
+
+      function phraseIdFromLi(li) {
+        var num = li.querySelector(':scope > .num');
+        if (num) return num.textContent.replace(/\s+/g, '').replace(/\.$/, '');
+        return li.textContent.replace(/\s+/g, ' ').trim().slice(0, 80);
+      }
+
+      function phraseTextFromLi(li) {
+        var textEl = li.querySelector(':scope > .phrase-text');
+        if (textEl) return textEl.textContent.replace(/\s+/g, ' ').trim();
+        var clone = li.cloneNode(true);
+        clone.querySelectorAll('ol.sub, .num, .fav-btn, .copy-btn, .phrase-actions').forEach(function (el) {
+          el.remove();
+        });
+        return clone.textContent.replace(/\s+/g, ' ').trim();
+      }
+
+      var heartSvg =
+        '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+        '<path class="heart-path" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>' +
+        '</svg>';
+
+      var copySvg =
+        '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+        '<rect class="icon-path" x="9" y="9" width="11" height="11" rx="1.5"/>' +
+        '<path class="icon-path" d="M6 15H5.5A1.5 1.5 0 0 1 4 13.5v-8A1.5 1.5 0 0 1 5.5 4h8A1.5 1.5 0 0 1 15 5.5V6"/>' +
+        '</svg>';
+
+      var checkSvg =
+        '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+        '<path class="icon-path" d="M5 12.5l4.5 4.5L19 7"/>' +
+        '</svg>';
+
+      function copyPhrase(text, copyBtn) {
+        function flash() {
+          copyBtn.classList.add('is-copied');
+          copyBtn.innerHTML = checkSvg;
+          copyBtn.setAttribute('aria-label', 'Copied');
+          setTimeout(function () {
+            copyBtn.classList.remove('is-copied');
+            copyBtn.innerHTML = copySvg;
+            copyBtn.setAttribute('aria-label', 'Copy phrase');
+          }, 1200);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(flash).catch(function () {
+            fallbackCopy(text);
+            flash();
+          });
+        } else {
+          fallbackCopy(text);
+          flash();
+        }
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } catch (err) { /* ignore */ }
+        document.body.removeChild(ta);
+      }
+
+      document.querySelectorAll('ol.phrases li').forEach(function (li) {
+        var sub = li.querySelector(':scope > ol.sub');
+
+        // Collect raw content (except nested sub-list)
+        var nodes = Array.prototype.slice.call(li.childNodes).filter(function (node) {
+          return node !== sub;
+        });
+
+        // Pull out number node if present
+        var numDiv = document.createElement('div');
+        numDiv.className = 'num';
+        var textWrap = document.createElement('div');
+        textWrap.className = 'phrase-text';
+
+        nodes.forEach(function (node) {
+          if (node.nodeType === 1 && node.classList && node.classList.contains('num')) {
+            numDiv.textContent = node.textContent.replace(/\s+/g, ' ').trim();
+          } else {
+            textWrap.appendChild(node);
+          }
+        });
+
+        // Normalize leftover whitespace in phrase text
+        textWrap.normalize();
+        if (textWrap.firstChild && textWrap.firstChild.nodeType === 3) {
+          textWrap.firstChild.textContent = textWrap.firstChild.textContent.replace(/^\s+/, '');
+        }
+
+        var actions = document.createElement('div');
+        actions.className = 'phrase-actions';
+
+        var copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'copy-btn';
+        copyBtn.innerHTML = copySvg;
+        copyBtn.setAttribute('aria-label', 'Copy phrase');
+        copyBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          e.preventDefault();
+          var phrase = phraseTextFromLi(li);
+          if (phrase) copyPhrase(phrase, copyBtn);
+        });
+
+        var favBtn = document.createElement('button');
+        favBtn.type = 'button';
+        favBtn.className = 'fav-btn';
+        favBtn.innerHTML = heartSvg;
+        favBtn.setAttribute('aria-label', 'Toggle favorite');
+
+        var id = numDiv.textContent
+          ? numDiv.textContent.replace(/\s+/g, '').replace(/\.$/, '')
+          : textWrap.textContent.replace(/\s+/g, ' ').trim().slice(0, 80);
+        favBtn.dataset.id = id;
+
+        if (favorites[id]) {
+          favBtn.classList.add('is-fav');
+          favBtn.setAttribute('aria-pressed', 'true');
+        } else {
+          favBtn.setAttribute('aria-pressed', 'false');
+        }
+
+        favBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          e.preventDefault();
+          var fid = favBtn.dataset.id;
+          if (favorites[fid]) {
+            delete favorites[fid];
+            favBtn.classList.remove('is-fav');
+            favBtn.setAttribute('aria-pressed', 'false');
+          } else {
+            favorites[fid] = true;
+            favBtn.classList.add('is-fav');
+            favBtn.setAttribute('aria-pressed', 'true');
+          }
+          saveFavorites();
+        });
+
+        actions.appendChild(copyBtn);
+        actions.appendChild(favBtn);
+
+        // Rebuild li as: num | phrase-text | phrase-actions [| sub]
+        while (li.firstChild) li.removeChild(li.firstChild);
+        if (numDiv.textContent) li.appendChild(numDiv);
+        li.appendChild(textWrap);
+        li.appendChild(actions);
+        if (sub) li.appendChild(sub);
+      });
+
+      // Click a phrase → Google search (exact phrase in quotes) in a new tab
+      document.querySelectorAll('ol.phrases li').forEach(function (li) {
+        li.addEventListener('click', function (e) {
+          if (e.target.closest('.fav-btn, .copy-btn, .phrase-actions')) return;
+          // Only handle the li that was actually clicked (not a parent wrapping sub-items)
+          if (e.target.closest('li') !== li) return;
+
+          var phrase = phraseTextFromLi(li);
+          if (!phrase) return;
+
+          var url = 'https://www.google.com/search?q=' + encodeURIComponent('"' + phrase + '"');
+          window.open(url, '_blank', 'noopener,noreferrer');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
